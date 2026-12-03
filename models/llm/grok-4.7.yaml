@@ -1,6 +1,6 @@
 model: grok-4.7
 label:
-  en_US: Grok 4.7
+  en_US: "Grok 4.7"
 model_type: llm
 features:
   - agent-thought

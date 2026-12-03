@@ -18,15 +18,9 @@ LLM_POST = "dify_plugin.interfaces.model.openai_compatible.llm.requests.post"
 GET = "models.common.requests.get"
 CREDS = {"api_key": "sk-imp-test"}
 
-# Values from the public model list, https://impact-relay.com/models
-EXPECTED = {
-    "gpt-6.2-sol": (872000, 128000, "0.1", "0.5"),
-    "claude-fable-5-2": (1000000, 128000, "1.6", "6.4"),
-    "gemini-4-carbon": (1048576, 65536, "0.4", "2.5"),
-    "claude-opus-5-5": (1000000, 128000, "0.4", "2"),
-    "claude-sonnet-5-5": (1000000, 128000, "0.2", "1"),
-    "grok-4.7": (500000, 128000, "0.1", "0.3"),
-}
+# scripts/catalog.json is written by scripts/generate_models.py from GET /v1/models.
+CATALOG = {m["id"]: m for m in json.loads((ROOT / "scripts/catalog.json").read_text())}
+FEATURED = ["gpt-6.2-sol", "claude-fable-5-2", "gemini-4-carbon", "claude-opus-5-5", "claude-sonnet-5-5", "grok-4.7"]
 
 
 class FakeResponse:
@@ -80,19 +74,32 @@ def models_list(*ids):
     return FakeResponse(200, {"object": "list", "data": [{"id": i} for i in ids]})
 
 
-def test_predefined_models_match_model_list(provider):
+def test_predefined_models_match_catalog(provider):
+    from decimal import Decimal
+
     llm = provider.get_model_instance(ModelType.LLM)
     schemas = {s.model: s for s in llm.predefined_models()}
-    assert set(schemas) == set(EXPECTED)
-    for model_id, (context, max_out, price_in, price_out) in EXPECTED.items():
+    assert set(schemas) == set(CATALOG)
+    assert not any(i == "auto" or i.startswith("preset/") for i in schemas)
+    assert not any("abliterated" in i or "uncensored" in i for i in schemas)
+    for model_id, m in CATALOG.items():
         s = schemas[model_id]
-        assert s.model_properties[ModelPropertyKey.CONTEXT_SIZE] == context
+        assert s.model_properties[ModelPropertyKey.CONTEXT_SIZE] == m["context_length"]
         max_rule = next(r for r in s.parameter_rules if r.name == "max_tokens")
-        assert max_rule.max == max_out
-        assert str(s.pricing.input.normalize()) == price_in
-        assert str(s.pricing.output.normalize()) == price_out
-        assert ModelFeature.MULTI_TOOL_CALL in s.features
-        assert ModelFeature.VISION in s.features
+        assert max_rule.max == m["max_output_tokens"]
+        assert s.pricing.input == Decimal(str(m["pricing"]["input"]))
+        assert s.pricing.output == Decimal(str(m["pricing"]["output"]))
+        assert (ModelFeature.MULTI_TOOL_CALL in s.features) == ("tools" in m["capabilities"])
+        assert (ModelFeature.VISION in s.features) == ("vision" in m["capabilities"])
+        effort = [r for r in s.parameter_rules if r.name == "reasoning_effort"]
+        assert (effort[0].options if effort else []) == (m["reasoning_efforts"] or [])
+
+
+def test_featured_models_listed_first():
+    position = yaml.safe_load((ROOT / "models/llm/_position.yaml").read_text())
+    featured = [f for f in FEATURED if f in CATALOG]
+    assert position[: len(featured)] == featured
+    assert set(position) == set(CATALOG)
 
 
 def test_provider_key_check_is_free_get(provider):

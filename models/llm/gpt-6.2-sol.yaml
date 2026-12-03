@@ -1,6 +1,6 @@
 model: gpt-6.2-sol
 label:
-  en_US: GPT-6.2 Sol
+  en_US: "GPT-6.2 Sol"
 model_type: llm
 features:
   - agent-thought

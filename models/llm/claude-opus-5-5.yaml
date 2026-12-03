@@ -1,6 +1,6 @@
 model: claude-opus-5-5
 label:
-  en_US: Claude Opus 5.5
+  en_US: "Claude Opus 5.5"
 model_type: llm
 features:
   - agent-thought

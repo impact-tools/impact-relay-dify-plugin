@@ -1,6 +1,6 @@
 model: claude-sonnet-5-5
 label:
-  en_US: Claude Sonnet 5.5
+  en_US: "Claude Sonnet 5.5"
 model_type: llm
 features:
   - agent-thought

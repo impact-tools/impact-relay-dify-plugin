@@ -6,7 +6,7 @@ Source repository: https://github.com/impact-tools/impact-relay-dify-plugin
 
 ## Models
 
-Predefined chat models, with context window, output limit, features and prices from the public model list (https://impact-relay.com/models):
+The plugin ships every model that Impact Relay's model list (`GET /v1/models`, also https://impact-relay.com/models) returned when this version was built: 38 chat models from OpenAI, Anthropic, Google and xAI plus several free models, each with its context window, output limit, tool and image support, reasoning-effort levels and price per 1M tokens. These are shown first:
 
 | Model ID | Context | Max output | Input / output, USD per 1M tokens |
 |---|---|---|---|
@@ -17,9 +17,9 @@ Predefined chat models, with context window, output limit, features and prices f
 | `claude-sonnet-5-5` | 1,000,000 | 128,000 | 0.20 / 1.00 |
 | `grok-4.7` | 500,000 | 128,000 | 0.10 / 0.30 |
 
-All six support tool calling, image input, structured output (`response_format`) and a `reasoning_effort` parameter. Prices can change; the model list is the current source. Cached input is billed at a lower rate, shown on the model list.
+Dify reads a plugin's model list from the files in the package, so the list is fixed per plugin version. In the source repository, a scheduled workflow regenerates it from `/v1/models` with `scripts/generate_models.py` and opens a pull request when it changes; new versions are released from there. Models whose IDs mark them as abliterated or uncensored are not in the predefined list. Prices can change; the model list is the current source. Cached input is billed at a lower rate, shown on the model list.
 
-Any other model on the list can be added as a custom model by its ID, and so can:
+A model added to Impact Relay after this version, or any other model your key can call, can be added as a custom model by its ID, and so can:
 
 - `auto`: Impact Relay picks the model and reasoning effort for each conversation from your default preset ([Smart routing](https://impact-relay.com/docs/auto-routing)).
 - `preset/<slug>`: one of the routing presets you created on https://impact-relay.com/presets.

@@ -1,0 +1,958 @@
+[
+  {
+    "id": "gpt-6.2-sol",
+    "display_name": "GPT-6.2 Sol",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.5,
+      "cached_input": 0.005,
+      "cache_write": 0.125,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-fable-5-2",
+    "display_name": "Claude Fable 5.2",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 1.6,
+      "output": 6.4,
+      "cached_input": 0.032,
+      "cache_write": 1.52,
+      "cache_write_1h": 2.4,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-4-carbon",
+    "display_name": "Gemini 4 Carbon",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 2.5,
+      "cached_input": 0.025,
+      "cache_write": 0.5,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-opus-5-5",
+    "display_name": "Claude Opus 5.5",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 2,
+      "cached_input": 0.02,
+      "cache_write": 0.5,
+      "cache_write_1h": 0.8,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-sonnet-5-5",
+    "display_name": "Claude Sonnet 5.5",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.2,
+      "output": 1,
+      "cached_input": 0.02,
+      "cache_write": 0.25,
+      "cache_write_1h": 0.4,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "grok-4.7",
+    "display_name": "Grok 4.7",
+    "owned_by": "xai",
+    "context_length": 500000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.3,
+      "cached_input": 0.025,
+      "cache_write": 0.1,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6.2-astra",
+    "display_name": "GPT-6.2 Astra",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 2,
+      "cached_input": 0.02,
+      "cache_write": 0.5,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6.1-sol",
+    "display_name": "GPT-6.1 Sol",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.5,
+      "cached_input": 0.005,
+      "cache_write": 0.125,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6.1-terra",
+    "display_name": "GPT-6.1 Terra",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.05,
+      "output": 0.25,
+      "cached_input": 0.0025,
+      "cache_write": 0.0625,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6-astra",
+    "display_name": "GPT-6 Astra",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.5,
+      "output": 2.5,
+      "cached_input": 0.05,
+      "cache_write": 0.625,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6-sol",
+    "display_name": "GPT-6 Sol",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.5,
+      "cached_input": 0.01,
+      "cache_write": 0.125,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-6-luna",
+    "display_name": "GPT-6 Luna",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.01,
+      "output": 0.05,
+      "cached_input": 0.001,
+      "cache_write": 0.0125,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-5.6-sol",
+    "display_name": "GPT-5.6 Sol",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.2,
+      "output": 1,
+      "cached_input": 0.02,
+      "cache_write": 0.25,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-5.6-terra",
+    "display_name": "GPT-5.6 Terra",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.6,
+      "cached_input": 0.01,
+      "cache_write": 0.125,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gpt-5.6-luna",
+    "display_name": "GPT-5.6 Luna",
+    "owned_by": "openai",
+    "context_length": 872000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.02,
+      "output": 0.12,
+      "cached_input": 0.002,
+      "cache_write": 0.025,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-fable-5-1",
+    "display_name": "Claude Fable 5.1",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 2,
+      "output": 10,
+      "cached_input": 0.04,
+      "cache_write": 1.9,
+      "cache_write_1h": 3,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-sonnet-5",
+    "display_name": "Claude Sonnet 5",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.2,
+      "output": 1,
+      "cached_input": 0.02,
+      "cache_write": 0.25,
+      "cache_write_1h": 0.4,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-opus-5",
+    "display_name": "Claude Opus 5",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 3.5,
+      "cached_input": 0.06,
+      "cache_write": 0.75,
+      "cache_write_1h": 1.2,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-opus-4-8",
+    "display_name": "Claude Opus 4.8",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 3.5,
+      "cached_input": 0.06,
+      "cache_write": 0.75,
+      "cache_write_1h": 1.2,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-opus-4-7",
+    "display_name": "Claude Opus 4.7",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 3.5,
+      "cached_input": 0.06,
+      "cache_write": 0.75,
+      "cache_write_1h": 1.2,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-opus-4-6",
+    "display_name": "Claude Opus 4.6",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 3.5,
+      "cached_input": 0.06,
+      "cache_write": 0.75,
+      "cache_write_1h": 1.2,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-sonnet-4-6",
+    "display_name": "Claude Sonnet 4.6",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.2,
+      "output": 2,
+      "cached_input": 0.024,
+      "cache_write": 0.3,
+      "cache_write_1h": 0.48,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-haiku-5-5",
+    "display_name": "Claude Haiku 5.5",
+    "owned_by": "anthropic",
+    "context_length": 1000000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "pricing": {
+      "input": 0.015,
+      "output": 0.075,
+      "cached_input": 0.0012,
+      "cache_write": 0.015,
+      "cache_write_1h": 0.024,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "claude-haiku-4-5",
+    "display_name": "Claude Haiku 4.5",
+    "owned_by": "anthropic",
+    "context_length": 200000,
+    "max_output_tokens": 64000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.15,
+      "output": 0.75,
+      "cached_input": 0.012,
+      "cache_write": 0.15,
+      "cache_write_1h": 0.24,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-4-neon",
+    "display_name": "Gemini 4 Neon",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools",
+      "audio"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "pricing": {
+      "input": 0.3,
+      "output": 1.65,
+      "cached_input": 0.0165,
+      "cache_write": 0.3,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-4-hydrogen",
+    "display_name": "Gemini 4 Hydrogen",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools",
+      "audio"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "pricing": {
+      "input": 0.16,
+      "output": 0.8,
+      "cached_input": 0.008,
+      "cache_write": 0.16,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-4-argon",
+    "display_name": "Gemini 4 Argon",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.4,
+      "output": 2.5,
+      "cached_input": 0.025,
+      "cache_write": 0.5,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-3.8-flash",
+    "display_name": "Gemini 3.8 Flash",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools",
+      "audio"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.08,
+      "output": 0.4,
+      "cached_input": 0.006,
+      "cache_write": 0.06,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemini-3.5-flash-lite",
+    "display_name": "Gemini 3.5 Flash-Lite",
+    "owned_by": "google",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools",
+      "audio"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.03,
+      "output": 0.25,
+      "cached_input": 0.003,
+      "cache_write": 0.03,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "grok-4.6",
+    "display_name": "Grok 4.6",
+    "owned_by": "xai",
+    "context_length": 500000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.3,
+      "cached_input": 0.025,
+      "cache_write": 0.1,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "grok-4.5",
+    "display_name": "Grok 4.5",
+    "owned_by": "xai",
+    "context_length": 500000,
+    "max_output_tokens": 128000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "pricing": {
+      "input": 0.1,
+      "output": 0.3,
+      "cached_input": 0.025,
+      "cache_write": 0.1,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "qwen3.8-27b-free",
+    "display_name": "Qwen3.8 27B (free)",
+    "owned_by": "free",
+    "context_length": 131072,
+    "max_output_tokens": 16384,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "low",
+      "medium",
+      "xhigh"
+    ],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "gemma-4-26b-free",
+    "display_name": "Gemma 4 26B (free)",
+    "owned_by": "free",
+    "context_length": 256000,
+    "max_output_tokens": 32768,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "nemotron-3.5-super-vl-free",
+    "display_name": "Nemotron 3.5 Super VL (free)",
+    "owned_by": "free",
+    "context_length": 1000000,
+    "max_output_tokens": 131072,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "beam-1-free",
+    "display_name": "Beam 1.0 (free)",
+    "owned_by": "free",
+    "context_length": 1048576,
+    "max_output_tokens": 131072,
+    "capabilities": [
+      "reasoning",
+      "tools"
+    ],
+    "reasoning_efforts": [],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "deepseek-v4.1-flash-free",
+    "display_name": "DeepSeek V4.1 Flash (free)",
+    "owned_by": "free",
+    "context_length": 200000,
+    "max_output_tokens": 32000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "none",
+      "low",
+      "high",
+      "max"
+    ],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "mimo-v2.6-flash-free",
+    "display_name": "MiMo V2.6 Flash (free)",
+    "owned_by": "free",
+    "context_length": 200000,
+    "max_output_tokens": 32000,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "audio",
+      "tools"
+    ],
+    "reasoning_efforts": [],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  },
+  {
+    "id": "hy4-flash-free",
+    "display_name": "Hy4 Flash (free)",
+    "owned_by": "free",
+    "context_length": 1048576,
+    "max_output_tokens": 65536,
+    "capabilities": [
+      "reasoning",
+      "vision",
+      "tools"
+    ],
+    "reasoning_efforts": [
+      "none",
+      "high"
+    ],
+    "pricing": {
+      "input": 0,
+      "output": 0,
+      "cached_input": 0,
+      "cache_write": 0,
+      "unit": "usd_per_1m_tokens"
+    }
+  }
+]

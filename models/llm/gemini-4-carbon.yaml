@@ -1,6 +1,6 @@
 model: gemini-4-carbon
 label:
-  en_US: Gemini 4 Carbon
+  en_US: "Gemini 4 Carbon"
 model_type: llm
 features:
   - agent-thought

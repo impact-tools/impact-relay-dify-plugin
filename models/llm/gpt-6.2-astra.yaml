@@ -1,0 +1,55 @@
+model: gpt-6.2-astra
+label:
+  en_US: "GPT-6.2 Astra"
+model_type: llm
+features:
+  - agent-thought
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+  - vision
+  - structured-output
+model_properties:
+  mode: chat
+  context_size: 872000
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+  - name: top_p
+    use_template: top_p
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    min: 1
+    max: 128000
+  - name: reasoning_effort
+    label:
+      en_US: Reasoning effort
+    type: string
+    help:
+      en_US: How much the model reasons before it answers. Left empty, the model's own default applies.
+    required: false
+    options:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+  - name: response_format
+    label:
+      en_US: Response format
+    type: string
+    help:
+      en_US: text, any JSON object, or JSON that follows the schema below.
+    required: false
+    options:
+      - text
+      - json_object
+      - json_schema
+  - name: json_schema
+    use_template: json_schema
+pricing:
+  input: "0.4"
+  output: "2"
+  unit: "0.000001"
+  currency: USD
