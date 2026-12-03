@@ -31,7 +31,7 @@ def list_model_ids(api_key: str) -> set[str]:
     except requests.RequestException as e:
         raise CredentialsValidateFailedError(f"Could not reach Impact Relay: {type(e).__name__}") from e
     if response.status_code == 401:
-        raise CredentialsValidateFailedError("Impact Relay rejected the API key (401). Check it on https://impact-relay.com/api-keys.")
+        raise CredentialsValidateFailedError("Impact Relay rejected the API key (401). Check the key in your Impact Relay account.")
     if response.status_code != 200:
         raise CredentialsValidateFailedError(
             f"Impact Relay answered {response.status_code} (request ID {response.headers.get('x-request-id', 'n/a')})."

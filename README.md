@@ -26,9 +26,9 @@ Any other model on the list can be added as a custom model by its ID, and so can
 
 ## Setup
 
-1. Sign up at https://impact-relay.com with your email and top up the balance on the Billing page (card, SBP or crypto). A request needs a balance or plan credits; listing models does not.
+1. Sign up at https://impact-relay.com with your email and add credits to your account. A chat request needs credits; listing models does not.
 2. Create an API key on https://impact-relay.com/api-keys. A separate key for Dify is a good idea: you can give it a **Monthly limit, USD** so it cannot spend more than that per calendar month (requests then return `402`), and its traffic shows separately in Logs.
-3. In Dify, open **Settings > Model Provider**, find **Impact Relay**, click **Setup** and paste the key (`sk-imp-...`). The key is checked with a free `GET /v1/models` request; no chat request is made and nothing is charged.
+3. In Dify, open **Settings > Model Provider**, find **Impact Relay**, click **Setup** and paste the key (`sk-imp-...`). The key is checked with a `GET /v1/models` request, which costs nothing; no chat request is made.
 4. Choose an Impact Relay model in your app or workflow.
 
 To add a custom model, click **Add Model**, enter the model ID (for example `auto`), its context size and output limit from the model list, and whether it takes tools and images. The ID is checked against your key's model list, again without a paid request.

@@ -52,7 +52,7 @@ class ImpactRelayLargeLanguageModel(OAICompatLargeLanguageModel):
         ids = list_model_ids(credentials["api_key"])
         if model not in ids:
             raise CredentialsValidateFailedError(
-                f"Model '{model}' is not in this key's model list. See https://impact-relay.com/models."
+                f"Model '{model}' is not in this key's model list (GET /v1/models)."
             )
 
     def get_customizable_model_schema(self, model: str, credentials: dict) -> AIModelEntity:
