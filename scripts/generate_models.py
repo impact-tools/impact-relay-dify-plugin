@@ -6,11 +6,11 @@ methods and has no action that lists models at runtime. So the list is kept
 current by regenerating the YAMLs from GET /v1/models and releasing a new version.
 
 Usage:
-    IMPACT_API_KEY=... python scripts/generate_models.py          # fetch live list
+    python scripts/generate_models.py                              # fetch live list (public, no key)
     python scripts/generate_models.py --input models.json          # from a saved response
     python scripts/generate_models.py --include-uncensored         # keep abliterated/uncensored ids
 
-Listing models is free. `auto` and `preset/<slug>` are left out (presets belong
+GET /v1/models is public: no key is needed (a key, if set, is sent but not required). `auto` and `preset/<slug>` are left out (presets belong
 to one account); users add them as custom models.
 """
 
@@ -31,8 +31,11 @@ FEATURED = ["gpt-6.2-sol", "claude-fable-5-2", "gemini-4-carbon", "claude-opus-5
 UNCENSORED_MARKERS = ("abliterated", "uncensored")
 
 
-def fetch(api_key: str) -> dict:
-    req = urllib.request.Request(API, headers={"Authorization": f"Bearer {api_key}", "User-Agent": "impact-relay-dify-plugin-generator"})
+def fetch(api_key: "str | None" = None) -> dict:
+    headers = {"User-Agent": "impact-relay-dify-plugin-generator"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    req = urllib.request.Request(API, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 
@@ -137,11 +140,7 @@ def main() -> int:
     if args.input:
         payload = json.loads(Path(args.input).read_text())
     else:
-        key = os.environ.get("IMPACT_API_KEY")
-        if not key:
-            print("Set IMPACT_API_KEY or pass --input", file=sys.stderr)
-            return 2
-        payload = fetch(key)
+        payload = fetch(os.environ.get("IMPACT_API_KEY"))
 
     models = select(payload.get("data", []), args.include_uncensored)
     if not models:

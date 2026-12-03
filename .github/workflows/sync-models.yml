@@ -1,9 +1,9 @@
 name: Sync model list
 
 # Regenerates models/llm/*.yaml from GET https://api.impact-relay.com/v1/models
-# (free, no balance needed) and opens a pull request when the list changed.
-# Needs the repository secret IMPACT_API_KEY, and "Allow GitHub Actions to
-# create and approve pull requests" in the repository (or org) Actions settings.
+# (public endpoint, no key needed) and opens a pull request when the list changed.
+# Needs "Allow GitHub Actions to create and approve pull requests" in the
+# repository (or org) Actions settings.
 
 on:
   schedule:
@@ -29,25 +29,14 @@ jobs:
           python-version: "3.12"
 
       - name: Regenerate model files
-        id: gen
-        env:
-          IMPACT_API_KEY: ${{ secrets.IMPACT_API_KEY }}
-        run: |
-          if [ -z "$IMPACT_API_KEY" ]; then
-            echo "::warning::IMPACT_API_KEY secret is not set; skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python scripts/generate_models.py
+        run: python scripts/generate_models.py
 
       - name: Run tests
-        if: steps.gen.outputs.skip != 'true'
         run: |
           pip install -q -r requirements.txt pytest pyyaml
           python -m pytest -q tests
 
       - name: Open pull request
-        if: steps.gen.outputs.skip != 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: sync-models
