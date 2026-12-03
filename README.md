@@ -2,7 +2,7 @@
 
 Model provider plugin for [Dify](https://dify.ai) that connects to [Impact Relay](https://impact-relay.com): GPT, Claude, Gemini and Grok chat models through one API key and one prepaid balance, over Impact Relay's OpenAI-compatible API at `https://api.impact-relay.com/v1`.
 
-Source repository: https://github.com/regimen9u/impact-relay-dify-plugin
+Source repository: https://github.com/impact-tools/impact-relay-dify-plugin
 
 ## Models
 

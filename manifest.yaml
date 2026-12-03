@@ -35,7 +35,7 @@ meta:
   minimum_dify_version: 1.0.0
 created_at: 2026-12-03T00:00:00+00:00
 privacy: PRIVACY.md
-repo: https://github.com/regimen9u/impact-relay-dify-plugin
+repo: https://github.com/impact-tools/impact-relay-dify-plugin
 contact: support@impact-relay.com
 network:
   domains:
