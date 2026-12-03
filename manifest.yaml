@@ -1,0 +1,43 @@
+version: 0.0.1
+type: plugin
+author: impact-relay
+name: impact_relay
+label:
+  en_US: Impact Relay
+description:
+  en_US: GPT, Claude, Gemini and Grok chat models through one Impact Relay API key and balance, with per-key monthly spend limits and smart routing (auto and presets).
+icon: icon.svg
+tags:
+  - other
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+      text_embedding: false
+      rerank: false
+      tts: false
+      speech2text: false
+      moderation: false
+plugins:
+  models:
+    - provider/impact_relay.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-03T00:00:00+00:00
+privacy: PRIVACY.md
+repo: https://github.com/regimen9u/impact-relay-dify-plugin
+contact: support@impact-relay.com
+network:
+  domains:
+    - api.impact-relay.com
+verified: false

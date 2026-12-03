@@ -1,0 +1,92 @@
+provider: impact_relay
+label:
+  en_US: Impact Relay
+description:
+  en_US: GPT, Claude, Gemini and Grok chat models through the Impact Relay API.
+icon_small:
+  en_US: icon.svg
+icon_large:
+  en_US: icon.svg
+background: "#F3F0F6"
+help:
+  title:
+    en_US: Get your API key from Impact Relay
+  url:
+    en_US: https://impact-relay.com/api-keys
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Impact Relay API key (sk-imp-...)
+model_credential_schema:
+  model:
+    label:
+      en_US: Model ID
+    placeholder:
+      en_US: A model ID from https://impact-relay.com/models, auto, or preset/<slug>
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Impact Relay API key (sk-imp-...)
+    - variable: context_size
+      label:
+        en_US: Context size
+      type: text-input
+      required: true
+      default: "128000"
+      placeholder:
+        en_US: The model's context window from https://impact-relay.com/models
+    - variable: max_tokens_to_sample
+      label:
+        en_US: Upper bound for max tokens
+      type: text-input
+      default: "8192"
+    - variable: function_calling_type
+      label:
+        en_US: Tool calling
+      type: select
+      required: false
+      default: tool_call
+      options:
+        - value: tool_call
+          label:
+            en_US: Supported
+        - value: no_call
+          label:
+            en_US: Not supported
+    - variable: vision_support
+      label:
+        en_US: Vision (image input)
+      type: select
+      required: false
+      default: not_support
+      options:
+        - value: support
+          label:
+            en_US: Supported
+        - value: not_support
+          label:
+            en_US: Not supported
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/impact_relay.py
+    model_sources:
+      - models/llm/llm.py
