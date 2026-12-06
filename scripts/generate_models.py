@@ -10,8 +10,9 @@ Usage:
     python scripts/generate_models.py --input models.json          # from a saved response
     python scripts/generate_models.py --include-uncensored         # keep abliterated/uncensored ids
 
-GET /v1/models is public: no key is needed (a key, if set, is sent but not required). `auto` and `preset/<slug>` are left out (presets belong
-to one account); users add them as custom models.
+GET /v1/models is public: no key is needed (a key, if set, is sent but not required). `auto` is in the
+list; `preset/<slug>` IDs are left out (presets belong to one account): users pick one in the
+`preset` parameter of `auto` or add it as a custom model.
 """
 
 import argparse
@@ -27,7 +28,7 @@ CATALOG = ROOT / "scripts" / "catalog.json"
 API = "https://api.impact-relay.com/v1/models"
 
 # Shown first in Dify, in this order, when present in the list.
-FEATURED = ["gpt-6.2-sol", "claude-fable-5-2", "gemini-4-carbon", "claude-opus-5-5", "claude-sonnet-5-5", "grok-4.7"]
+FEATURED = ["gpt-6.2-sol", "claude-fable-5-2", "gemini-4-carbon", "claude-opus-5-5", "claude-sonnet-5-5", "grok-4.7", "auto"]
 UNCENSORED_MARKERS = ("abliterated", "uncensored")
 
 
@@ -40,8 +41,41 @@ def fetch(api_key: "str | None" = None) -> dict:
         return json.load(resp)
 
 
-def is_virtual(model_id: str) -> bool:
-    return model_id == "auto" or model_id.startswith("preset/")
+def is_preset(model_id: str) -> bool:
+    return model_id.startswith("preset/")
+
+
+# Appended to every model: settings the plugin acts on itself (models/recovery.py).
+RECOVERY_RULES = [
+    "  - name: fallback_model",
+    "    label:",
+    "      en_US: Fallback model",
+    "    type: string",
+    "    help:",
+    "      en_US: A model ID, auto or preset/<slug>. The plugin sends the request to it when this model fails with 404, 429 or 5xx, or can't be reached, before any part of the answer has arrived. Left empty, no other model is tried.",
+    "    required: false",
+    "  - name: max_retries",
+    "    label:",
+    "      en_US: Max retries",
+    "    type: int",
+    "    help:",
+    "      en_US: How many times the plugin sends the request again to the same model after 429, 500, 502, 503, 504 or a failed connection. It waits for Retry-After, or 0.5, 1 and 2 seconds, up to 20 seconds in all.",
+    "    required: false",
+    "    default: 2",
+    "    min: 0",
+    "    max: 3",
+]
+
+# Only on `auto`: the plugin turns a preset chosen here into a request to preset/<slug>.
+PRESET_RULE = [
+    "  - name: preset",
+    "    label:",
+    "      en_US: Preset",
+    "    type: string",
+    "    help:",
+    "      en_US: The ID of one of your routing presets on https://impact-relay.com/presets. The plugin then sends the request to preset/<ID>. Left empty, auto uses your default preset.",
+    "    required: false",
+]
 
 
 def is_uncensored(model_id: str) -> bool:
@@ -106,6 +140,9 @@ def to_yaml(m: dict) -> str:
         "  - name: json_schema",
         "    use_template: json_schema",
     ]
+    if m["id"] == "auto":
+        lines += PRESET_RULE
+    lines += RECOVERY_RULES
     pricing = m.get("pricing") or {}
     if "input" in pricing and "output" in pricing:
         lines += [
@@ -122,7 +159,7 @@ def select(data: list[dict], include_uncensored: bool) -> list[dict]:
     keep = []
     for m in data:
         mid = m.get("id", "")
-        if not mid or is_virtual(mid) or (not include_uncensored and is_uncensored(mid)):
+        if not mid or is_preset(mid) or (not include_uncensored and is_uncensored(mid)):
             continue
         if not m.get("context_length") or not m.get("max_output_tokens"):
             continue

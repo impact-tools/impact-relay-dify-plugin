@@ -2,7 +2,7 @@ provider: impact_relay
 label:
   en_US: Impact Relay
 description:
-  en_US: GPT, Claude, Gemini and Grok chat models through the Impact Relay API.
+  en_US: GPT, Claude, Gemini and Grok chat models and free embedding models through the Impact Relay API, with auto and preset routing, a fallback model and retries.
 icon_small:
   en_US: icon.svg
 icon_large:
@@ -15,6 +15,7 @@ help:
     en_US: https://impact-relay.com/api-keys
 supported_model_types:
   - llm
+  - text-embedding
 configurate_methods:
   - predefined-model
   - customizable-model
@@ -32,7 +33,7 @@ model_credential_schema:
     label:
       en_US: Model ID
     placeholder:
-      en_US: A model ID from https://impact-relay.com/models, auto, or preset/<slug>
+      en_US: A model ID from https://impact-relay.com/models, or preset/<slug>
   credential_form_schemas:
     - variable: api_key
       label:
@@ -45,22 +46,32 @@ model_credential_schema:
       label:
         en_US: Context size
       type: text-input
-      required: true
-      default: "128000"
+      required: false
       placeholder:
-        en_US: The model's context window from https://impact-relay.com/models
+        en_US: Leave empty to take it from your key's model list
     - variable: max_tokens_to_sample
       label:
         en_US: Upper bound for max tokens
       type: text-input
-      default: "8192"
+      required: false
+      placeholder:
+        en_US: Leave empty to take it from your key's model list
+      show_on:
+        - variable: __model_type
+          value: llm
     - variable: function_calling_type
       label:
         en_US: Tool calling
       type: select
       required: false
-      default: tool_call
+      default: from_list
+      show_on:
+        - variable: __model_type
+          value: llm
       options:
+        - value: from_list
+          label:
+            en_US: From the model list
         - value: tool_call
           label:
             en_US: Supported
@@ -72,8 +83,14 @@ model_credential_schema:
         en_US: Vision (image input)
       type: select
       required: false
-      default: not_support
+      default: from_list
+      show_on:
+        - variable: __model_type
+          value: llm
       options:
+        - value: from_list
+          label:
+            en_US: From the model list
         - value: support
           label:
             en_US: Supported
@@ -85,8 +102,13 @@ models:
     position: models/llm/_position.yaml
     predefined:
       - models/llm/*.yaml
+  text_embedding:
+    position: models/text_embedding/_position.yaml
+    predefined:
+      - models/text_embedding/*.yaml
 extra:
   python:
     provider_source: provider/impact_relay.py
     model_sources:
       - models/llm/llm.py
+      - models/text_embedding/text_embedding.py

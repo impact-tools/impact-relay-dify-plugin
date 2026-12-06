@@ -46,6 +46,23 @@ parameter_rules:
       - json_schema
   - name: json_schema
     use_template: json_schema
+  - name: fallback_model
+    label:
+      en_US: Fallback model
+    type: string
+    help:
+      en_US: A model ID, auto or preset/<slug>. The plugin sends the request to it when this model fails with 404, 429 or 5xx, or can't be reached, before any part of the answer has arrived. Left empty, no other model is tried.
+    required: false
+  - name: max_retries
+    label:
+      en_US: Max retries
+    type: int
+    help:
+      en_US: How many times the plugin sends the request again to the same model after 429, 500, 502, 503, 504 or a failed connection. It waits for Retry-After, or 0.5, 1 and 2 seconds, up to 20 seconds in all.
+    required: false
+    default: 2
+    min: 0
+    max: 3
 pricing:
   input: "0"
   output: "0"

@@ -1,11 +1,11 @@
-version: 0.0.1
+version: 0.1.0
 type: plugin
 author: impact-relay
 name: impact_relay
 label:
   en_US: Impact Relay
 description:
-  en_US: GPT, Claude, Gemini and Grok chat models through one Impact Relay API key and balance, with per-key monthly spend limits and smart routing (auto and presets).
+  en_US: GPT, Claude, Gemini and Grok chat models and free embedding models through one Impact Relay API key and balance. Choose auto or a routing preset, set a fallback model and retries per model, and get each request's billed cost in Dify.
 icon: icon.svg
 tags:
   - other
@@ -15,7 +15,7 @@ resource:
     model:
       enabled: true
       llm: true
-      text_embedding: false
+      text_embedding: true
       rerank: false
       tts: false
       speech2text: false
@@ -24,7 +24,7 @@ plugins:
   models:
     - provider/impact_relay.yaml
 meta:
-  version: 0.0.1
+  version: 0.1.0
   arch:
     - amd64
     - arm64
