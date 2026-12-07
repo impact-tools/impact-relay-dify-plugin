@@ -159,7 +159,7 @@
     "id": "auto",
     "display_name": "Impact Auto",
     "owned_by": "impact",
-    "context_length": 1000000,
+    "context_length": 872000,
     "max_output_tokens": 128000,
     "capabilities": [
       "reasoning",
@@ -168,11 +168,10 @@
     ],
     "reasoning_efforts": [],
     "pricing": {
-      "input": 0.2,
-      "output": 1,
-      "cached_input": 0.02,
-      "cache_write": 0.25,
-      "cache_write_1h": 0.4,
+      "input": 0.05,
+      "output": 0.25,
+      "cached_input": 0.0025,
+      "cache_write": 0.0625,
       "unit": "usd_per_1m_tokens"
     }
   },
@@ -698,55 +697,6 @@
       "output": 0.8,
       "cached_input": 0.008,
       "cache_write": 0.16,
-      "unit": "usd_per_1m_tokens"
-    }
-  },
-  {
-    "id": "gemini-4-argon",
-    "display_name": "Gemini 4 Argon",
-    "owned_by": "google",
-    "context_length": 1048576,
-    "max_output_tokens": 65536,
-    "capabilities": [
-      "reasoning",
-      "vision",
-      "tools"
-    ],
-    "reasoning_efforts": [
-      "low",
-      "medium",
-      "high"
-    ],
-    "pricing": {
-      "input": 0.4,
-      "output": 2.5,
-      "cached_input": 0.025,
-      "cache_write": 0.5,
-      "unit": "usd_per_1m_tokens"
-    }
-  },
-  {
-    "id": "gemini-3.8-flash",
-    "display_name": "Gemini 3.8 Flash",
-    "owned_by": "google",
-    "context_length": 1048576,
-    "max_output_tokens": 65536,
-    "capabilities": [
-      "reasoning",
-      "vision",
-      "tools",
-      "audio"
-    ],
-    "reasoning_efforts": [
-      "low",
-      "medium",
-      "high"
-    ],
-    "pricing": {
-      "input": 0.08,
-      "output": 0.4,
-      "cached_input": 0.006,
-      "cache_write": 0.06,
       "unit": "usd_per_1m_tokens"
     }
   },

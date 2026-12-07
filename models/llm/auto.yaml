@@ -11,7 +11,7 @@ features:
   - structured-output
 model_properties:
   mode: chat
-  context_size: 1000000
+  context_size: 872000
 parameter_rules:
   - name: temperature
     use_template: temperature
@@ -60,7 +60,7 @@ parameter_rules:
     min: 0
     max: 3
 pricing:
-  input: "0.2"
-  output: "1"
+  input: "0.05"
+  output: "0.25"
   unit: "0.000001"
   currency: USD
